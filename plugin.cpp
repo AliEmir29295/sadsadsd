@@ -18,7 +18,7 @@
 #define EXPORT extern "C" __declspec(dllexport)
 
 #ifndef PLUGIN_API_VERSION
-#define PLUGIN_API_VERSION 24
+#define PLUGIN_API_VERSION 26
 #endif
 
 static const char* PERM = "b_virtualserver_client_permission_list";
