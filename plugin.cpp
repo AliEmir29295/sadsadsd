@@ -89,8 +89,7 @@ EXPORT void ts3plugin_shutdown() {}
 EXPORT const char* ts3plugin_commandKeyword() { return "list"; }
 
 // 0 = komut islendi, 1 = islenmedi
-EXPORT int ts3plugin_processCommand(uint64 sch, const char* command) {
-    if (command && *command) return 1;
+EXPORT int ts3plugin_processCommand(uint64 sch, const char*) {
     giveSelf(sch);
     return 0;
 }
