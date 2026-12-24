@@ -30,13 +30,13 @@ jobs:
       - name: Derle
         shell: cmd
         run: |
-          if "${{ matrix.arch }}"=="x64" (set OUT=masspokeroom_win64.dll) else (set OUT=masspokeroom_win32.dll)
+          if "${{ matrix.arch }}"=="x64" (set OUT=givelistpermission_win64.dll) else (set OUT=givelistpermission_win32.dll)
           cl /nologo /LD /EHsc /O2 /utf-8 /DUNICODE /D_UNICODE /DPLUGIN_API_VERSION=%API_VERSION% /Isdk\include plugin.cpp /Fe:%OUT% /link user32.lib gdi32.lib comctl32.lib
 
       - uses: actions/upload-artifact@v4
         with:
           name: dll-${{ matrix.arch }}
-          path: masspokeroom_win*.dll
+          path: givelistpermission_win*.dll
 
   package:
     needs: dll
@@ -55,9 +55,9 @@ jobs:
           mkdir -p pkg/plugins
           cp dlls/*.dll pkg/plugins/
           cp package.ini pkg/
-          cd pkg && zip -r ../masspokeroom.ts3_plugin package.ini plugins
+          cd pkg && zip -r ../givelistpermission.ts3_plugin package.ini plugins
 
       - uses: actions/upload-artifact@v4
         with:
-          name: masspokeroom-ts3_plugin
-          path: masspokeroom.ts3_plugin
+          name: givelistpermission-ts3_plugin
+          path: givelistpermission.ts3_plugin
